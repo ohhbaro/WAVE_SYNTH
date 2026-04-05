@@ -14,6 +14,46 @@ type WaveKind =
 
 const PREVIEW_TIME_SCALE = 0.01
 
+/** A4 = 440 Hz — C4 is 9 semitones below. */
+const HZ_C4 = 440 * 2 ** (-9 / 12)
+
+const PIANO_MAX_SEMITONE = 24
+
+/** `KeyboardEvent.code` → semitone index from C4 (Q row + continuation). */
+const PIANO_KEY_SEMITONE: Record<string, number> = {
+  KeyQ: 0,
+  Digit2: 1,
+  KeyW: 2,
+  Digit3: 3,
+  KeyE: 4,
+  /** F (same note as R — number-row “4” above E / R) */
+  Digit4: 5,
+  KeyR: 5,
+  Digit5: 6,
+  KeyT: 7,
+  Digit6: 8,
+  KeyY: 9,
+  Digit7: 10,
+  KeyU: 11,
+  KeyI: 12,
+  Digit9: 13,
+  KeyO: 14,
+  Digit0: 15,
+  KeyP: 16,
+  BracketLeft: 17,
+  BracketRight: 18,
+  Backslash: 19,
+  Semicolon: 20,
+  Quote: 21,
+  KeyL: 22,
+  KeyK: 23,
+  Period: 24,
+}
+
+function semitoneFromC4ToHz(n: number): number {
+  return HZ_C4 * 2 ** (n / 12)
+}
+
 const WAVE_TYPES: { id: WaveKind; label: string; code: number }[] = [
   { id: 'sine', label: 'SINE', code: 0 },
   { id: 'square', label: 'SQUARE', code: 1 },
@@ -99,8 +139,8 @@ app.innerHTML = `
             <span>FREQUENCY</span>
             <span id="freq-readout" class="tabular-nums text-white">440 Hz</span>
           </label>
-          <input id="freq" type="range" min="20" max="2000" step="1" value="440" class="mt-2" />
-          <p class="mt-1 text-[9px] text-white/45">20 — 2000 Hz</p>
+          <input id="freq" type="range" min="20" max="4200" step="1" value="440" class="mt-2" />
+          <p class="mt-1 text-[9px] text-white/45">20 — 4200 Hz · keys Q→P row = piano (2 W 3 E R 5 T 6 Y 7 U …)</p>
         </div>
 
         <div class="border-b-2 border-white px-4 py-4">
@@ -263,6 +303,52 @@ function updateReadouts() {
   phaseReadout.textContent = `${phaseEl.value}°`
   masterReadout.textContent = `${masterEl.value}%`
 }
+
+function typingTarget(el: EventTarget | null): boolean {
+  if (!(el instanceof HTMLElement)) return false
+  const tag = el.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
+  return el.isContentEditable
+}
+
+async function applyPianoSemitone(semitone: number): Promise<void> {
+  const n = Math.max(0, Math.min(PIANO_MAX_SEMITONE, semitone))
+  const hz = semitoneFromC4ToHz(n)
+  const clamped = Math.round(Math.max(20, Math.min(4200, hz)))
+  freqEl.value = String(clamped)
+  updateReadouts()
+  sendWorkletParams()
+
+  if (!playing) {
+    try {
+      await ensureWorklet()
+      if (!audioCtx || !masterGain) return
+      await audioCtx.resume()
+      sendWorkletParams()
+      masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.03)
+      playing = true
+      stateLine.textContent = 'SIGNAL ACTIVE'
+      vizHint.textContent = 'LIVE'
+    } catch (err) {
+      console.error(err)
+      stateLine.textContent = 'FAULT'
+    }
+  } else if (audioCtx && masterGain) {
+    masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.02)
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.repeat) return
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (typingTarget(e.target)) return
+
+  const semi = PIANO_KEY_SEMITONE[e.code]
+  if (semi === undefined) return
+
+  e.preventDefault()
+  void applyPianoSemitone(semi)
+})
 
 ;[freqEl, ampEl, phaseEl, masterEl].forEach((el) => {
   el.addEventListener('input', () => {
