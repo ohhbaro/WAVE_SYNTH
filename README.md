@@ -7,7 +7,7 @@ $	 THIS IS AN AUDIO ENGINE AND AN OSCILLOSCOPE
 
 ### //  HOW TO RUN
 
-$	 YOU CAN CHECK OUT THE LIVE DEMO BY PRESSING [HERE](#)\
+$	 YOU CAN CHECK OUT THE LIVE DEMO BY PRESSING [HERE](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/)\
 $	 OR BUILD IT YOURSELF WITH
 ```bash
 npm install && npm run dev
