@@ -1,32 +1,26 @@
-import './style.css'
+import "./style.css";
 
 type WaveKind =
-  | 'sine'
-  | 'square'
-  | 'sawtooth'
-  | 'triangle'
-  | 'pulse'
-  | 'rectified'
-  | 'halfRect'
-  | 'soft'
-  | 'cubic'
-  | 'organ'
+  | "sine"
+  | "square"
+  | "sawtooth"
+  | "triangle"
+  | "pulse"
+  | "rectified"
+  | "halfRect"
+  | "soft"
+  | "cubic"
+  | "organ";
 
-const PREVIEW_TIME_SCALE = 0.01
-
-/** A4 = 440 Hz — C4 is 9 semitones below. */
-const HZ_C4 = 440 * 2 ** (-9 / 12)
-
-const PIANO_MAX_SEMITONE = 24
-
-/** `KeyboardEvent.code` → semitone index from C4 (Q row + continuation). */
+const PREVIEW_TIME_SCALE = 0.01;
+const HZ_C4 = 440 * 2 ** (-9 / 12);
+const PIANO_MAX_SEMITONE = 24;
 const PIANO_KEY_SEMITONE: Record<string, number> = {
   KeyQ: 0,
   Digit2: 1,
   KeyW: 2,
   Digit3: 3,
   KeyE: 4,
-  /** F (same note as R — number-row “4” above E / R) */
   Digit4: 5,
   KeyR: 5,
   Digit5: 6,
@@ -48,60 +42,64 @@ const PIANO_KEY_SEMITONE: Record<string, number> = {
   KeyL: 22,
   KeyK: 23,
   Period: 24,
-}
+};
 
 function semitoneFromC4ToHz(n: number): number {
-  return HZ_C4 * 2 ** (n / 12)
+  return HZ_C4 * 2 ** (n / 12);
 }
 
 const WAVE_TYPES: { id: WaveKind; label: string; code: number }[] = [
-  { id: 'sine', label: 'SINE', code: 0 },
-  { id: 'square', label: 'SQUARE', code: 1 },
-  { id: 'sawtooth', label: 'SAW', code: 2 },
-  { id: 'triangle', label: 'TRI', code: 3 },
-  { id: 'pulse', label: 'PULSE', code: 4 },
-  { id: 'rectified', label: '|SIN|', code: 5 },
-  { id: 'halfRect', label: 'HALF', code: 6 },
-  { id: 'soft', label: 'SOFT', code: 7 },
-  { id: 'cubic', label: 'C³', code: 8 },
-  { id: 'organ', label: 'ORGAN', code: 9 },
-]
+  { id: "sine", label: "SINE", code: 0 },
+  { id: "square", label: "SQUARE", code: 1 },
+  { id: "sawtooth", label: "SAW", code: 2 },
+  { id: "triangle", label: "TRI", code: 3 },
+  { id: "pulse", label: "PULSE", code: 4 },
+  { id: "rectified", label: "|SIN|", code: 5 },
+  { id: "halfRect", label: "HALF", code: 6 },
+  { id: "soft", label: "SOFT", code: 7 },
+  { id: "cubic", label: "C³", code: 8 },
+  { id: "organ", label: "ORGAN", code: 9 },
+];
 
 function waveSample(w: number, type: WaveKind): number {
-  const s = Math.sin(w)
+  const s = Math.sin(w);
   switch (type) {
-    case 'square':
-      return s >= 0 ? 1 : -1
-    case 'sawtooth': {
-      const x = (w / (2 * Math.PI)) % 1
-      return 2 * x - 1
+    case "square":
+      return s >= 0 ? 1 : -1;
+    case "sawtooth": {
+      const x = (w / (2 * Math.PI)) % 1;
+      return 2 * x - 1;
     }
-    case 'triangle': {
-      const x = (w / (2 * Math.PI)) % 1
-      return x < 0.5 ? 4 * x - 1 : 3 - 4 * x
+    case "triangle": {
+      const x = (w / (2 * Math.PI)) % 1;
+      return x < 0.5 ? 4 * x - 1 : 3 - 4 * x;
     }
-    case 'pulse': {
-      const u = (w / (2 * Math.PI)) % 1
-      return u < 0.25 ? 1 : -1
+    case "pulse": {
+      const u = (w / (2 * Math.PI)) % 1;
+      return u < 0.25 ? 1 : -1;
     }
-    case 'rectified':
-      return 2 * Math.abs(s) - 1
-    case 'halfRect':
-      return 2 * Math.max(0, s) - 1
-    case 'soft':
-      return Math.tanh(2.2 * s)
-    case 'cubic':
-      return s * s * s
-    case 'organ':
+    case "rectified":
+      return 2 * Math.abs(s) - 1;
+    case "halfRect":
+      return 2 * Math.max(0, s) - 1;
+    case "soft":
+      return Math.tanh(2.2 * s);
+    case "cubic":
+      return s * s * s;
+    case "organ":
       return (
-        (s + 0.5 * Math.sin(2 * w) + 0.25 * Math.sin(3 * w) + 0.125 * Math.sin(4 * w)) / 1.875
-      )
+        (s +
+          0.5 * Math.sin(2 * w) +
+          0.25 * Math.sin(3 * w) +
+          0.125 * Math.sin(4 * w)) /
+        1.875
+      );
     default:
-      return s
+      return s;
   }
 }
 
-const app = document.querySelector<HTMLDivElement>('#app')!
+const app = document.querySelector<HTMLDivElement>("#app")!;
 
 app.innerHTML = `
 <div class="relative min-h-dvh bg-black text-white">
@@ -202,90 +200,90 @@ app.innerHTML = `
     </main>
 
     <footer class="border-t-2 border-white px-4 py-2 text-[9px] tracking-[0.2em] text-white/50">
-      WARNING: PROLONGED EXPOSURE TO HIGH GAIN MAY DAMAGE YOUR HEARING SYSTEM · MADE BY @OHHBARO · VIEW THE SOURCE ON <a href="https://github.com/ohhbaro/wave-synth" target="_blank" class="text-white hover:underline">GITHUB</a>
+      WARNING: PROLONGED EXPOSURE TO HIGH GAIN MAY DAMAGE YOUR HEARING SYSTEM · MADE BY @OHHBARO · VIEW THE SOURCE ON <a href="https://github.com/bartlomiejcwiklak/WAVE_SYNTH" target="_blank" class="text-white hover:underline">GITHUB</a>
     </footer>
   </div>
 </div>
-`
+`;
 
-const waveButtons = document.getElementById('wave-buttons')!
+const waveButtons = document.getElementById("wave-buttons")!;
 for (const w of WAVE_TYPES) {
-  const b = document.createElement('button')
-  b.type = 'button'
-  b.dataset.wave = w.id
-  b.textContent = w.label
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.wave = w.id;
+  b.textContent = w.label;
   b.className =
-    'border-2 border-white bg-black px-3 py-2 text-left text-[11px] font-semibold tracking-widest text-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-  waveButtons.appendChild(b)
+    "border-2 border-white bg-black px-3 py-2 text-left text-[11px] font-semibold tracking-widest text-white hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  waveButtons.appendChild(b);
 }
 
-const freqEl = document.getElementById('freq') as HTMLInputElement
-const ampEl = document.getElementById('amp') as HTMLInputElement
-const phaseEl = document.getElementById('phase') as HTMLInputElement
-const masterEl = document.getElementById('master') as HTMLInputElement
-const freqReadout = document.getElementById('freq-readout')!
-const ampReadout = document.getElementById('amp-readout')!
-const phaseReadout = document.getElementById('phase-readout')!
-const masterReadout = document.getElementById('master-readout')!
-const playBtn = document.getElementById('play')!
-const stopBtn = document.getElementById('stop')!
-const canvas = document.getElementById('scope') as HTMLCanvasElement
-const ctx2d = canvas.getContext('2d')!
-const srDisplay = document.getElementById('sr-display')!
-const stateLine = document.getElementById('state-line')!
-const vizHint = document.getElementById('viz-hint')!
-const clockEl = document.getElementById('clock')!
+const freqEl = document.getElementById("freq") as HTMLInputElement;
+const ampEl = document.getElementById("amp") as HTMLInputElement;
+const phaseEl = document.getElementById("phase") as HTMLInputElement;
+const masterEl = document.getElementById("master") as HTMLInputElement;
+const freqReadout = document.getElementById("freq-readout")!;
+const ampReadout = document.getElementById("amp-readout")!;
+const phaseReadout = document.getElementById("phase-readout")!;
+const masterReadout = document.getElementById("master-readout")!;
+const playBtn = document.getElementById("play")!;
+const stopBtn = document.getElementById("stop")!;
+const canvas = document.getElementById("scope") as HTMLCanvasElement;
+const ctx2d = canvas.getContext("2d")!;
+const srDisplay = document.getElementById("sr-display")!;
+const stateLine = document.getElementById("state-line")!;
+const vizHint = document.getElementById("viz-hint")!;
+const clockEl = document.getElementById("clock")!;
 
-let waveType: WaveKind = 'sine'
+let waveType: WaveKind = "sine";
 
 function syncWaveButtons() {
-  for (const btn of waveButtons.querySelectorAll('button')) {
-    const id = btn.getAttribute('data-wave') as WaveKind
-    const on = id === waveType
-    btn.classList.toggle('bg-white', on)
-    btn.classList.toggle('text-black', on)
-    btn.classList.toggle('bg-black', !on)
-    btn.classList.toggle('text-white', !on)
+  for (const btn of waveButtons.querySelectorAll("button")) {
+    const id = btn.getAttribute("data-wave") as WaveKind;
+    const on = id === waveType;
+    btn.classList.toggle("bg-white", on);
+    btn.classList.toggle("text-black", on);
+    btn.classList.toggle("bg-black", !on);
+    btn.classList.toggle("text-white", !on);
   }
 }
 
-waveButtons.addEventListener('click', (e) => {
-  const t = (e.target as HTMLElement).closest('button')
-  if (!t?.dataset.wave) return
-  waveType = t.dataset.wave as WaveKind
-  syncWaveButtons()
-  sendWorkletParams()
-})
+waveButtons.addEventListener("click", (e) => {
+  const t = (e.target as HTMLElement).closest("button");
+  if (!t?.dataset.wave) return;
+  waveType = t.dataset.wave as WaveKind;
+  syncWaveButtons();
+  sendWorkletParams();
+});
 
-syncWaveButtons()
+syncWaveButtons();
 
-let audioCtx: AudioContext | null = null
-let workletNode: AudioWorkletNode | null = null
-let analyser: AnalyserNode | null = null
-let masterGain: GainNode | null = null
-let playing = false
-let workletReady = false
+let audioCtx: AudioContext | null = null;
+let workletNode: AudioWorkletNode | null = null;
+let analyser: AnalyserNode | null = null;
+let masterGain: GainNode | null = null;
+let playing = false;
+let workletReady = false;
 
-const timeData = new Float32Array(2048)
+const timeData = new Float32Array(2048);
 
 function getFrequency(): number {
-  return Number(freqEl.value)
+  return Number(freqEl.value);
 }
 
 function getAmplitude(): number {
-  return Number(ampEl.value) / 100
+  return Number(ampEl.value) / 100;
 }
 
 function getPhaseRad(): number {
-  return (Number(phaseEl.value) * Math.PI) / 180
+  return (Number(phaseEl.value) * Math.PI) / 180;
 }
 
 function getMaster(): number {
-  return Number(masterEl.value) / 100
+  return Number(masterEl.value) / 100;
 }
 
 function waveTypeCode(): number {
-  return WAVE_TYPES.find((w) => w.id === waveType)?.code ?? 0
+  return WAVE_TYPES.find((w) => w.id === waveType)?.code ?? 0;
 }
 
 function sendWorkletParams() {
@@ -294,213 +292,212 @@ function sendWorkletParams() {
     amplitude: getAmplitude(),
     phaseOffset: getPhaseRad(),
     waveType: waveTypeCode(),
-  })
+  });
 }
 
 function updateReadouts() {
-  freqReadout.textContent = `${Math.round(getFrequency())} Hz`
-  ampReadout.textContent = `${ampEl.value}%`
-  phaseReadout.textContent = `${phaseEl.value}°`
-  masterReadout.textContent = `${masterEl.value}%`
+  freqReadout.textContent = `${Math.round(getFrequency())} Hz`;
+  ampReadout.textContent = `${ampEl.value}%`;
+  phaseReadout.textContent = `${phaseEl.value}°`;
+  masterReadout.textContent = `${masterEl.value}%`;
 }
 
 function typingTarget(el: EventTarget | null): boolean {
-  if (!(el instanceof HTMLElement)) return false
-  const tag = el.tagName
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true
-  return el.isContentEditable
+  if (!(el instanceof HTMLElement)) return false;
+  const tag = el.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+  return el.isContentEditable;
 }
 
 async function applyPianoSemitone(semitone: number): Promise<void> {
-  const n = Math.max(0, Math.min(PIANO_MAX_SEMITONE, semitone))
-  const hz = semitoneFromC4ToHz(n)
-  const clamped = Math.round(Math.max(20, Math.min(4200, hz)))
-  freqEl.value = String(clamped)
-  updateReadouts()
-  sendWorkletParams()
+  const n = Math.max(0, Math.min(PIANO_MAX_SEMITONE, semitone));
+  const hz = semitoneFromC4ToHz(n);
+  const clamped = Math.round(Math.max(20, Math.min(4200, hz)));
+  freqEl.value = String(clamped);
+  updateReadouts();
+  sendWorkletParams();
 
   if (!playing) {
     try {
-      await ensureWorklet()
-      if (!audioCtx || !masterGain) return
-      await audioCtx.resume()
-      sendWorkletParams()
-      masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.03)
-      playing = true
-      stateLine.textContent = 'SIGNAL ACTIVE'
-      vizHint.textContent = 'LIVE'
+      await ensureWorklet();
+      if (!audioCtx || !masterGain) return;
+      await audioCtx.resume();
+      sendWorkletParams();
+      masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.03);
+      playing = true;
+      stateLine.textContent = "SIGNAL ACTIVE";
+      vizHint.textContent = "LIVE";
     } catch (err) {
-      console.error(err)
-      stateLine.textContent = 'FAULT'
+      console.error(err);
+      stateLine.textContent = "FAULT";
     }
   } else if (audioCtx && masterGain) {
-    masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.02)
+    masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.02);
   }
 }
 
-window.addEventListener('keydown', (e) => {
-  if (e.repeat) return
-  if (e.ctrlKey || e.metaKey || e.altKey) return
-  if (typingTarget(e.target)) return
+window.addEventListener("keydown", (e) => {
+  if (e.repeat) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (typingTarget(e.target)) return;
 
-  const semi = PIANO_KEY_SEMITONE[e.code]
-  if (semi === undefined) return
+  const semi = PIANO_KEY_SEMITONE[e.code];
+  if (semi === undefined) return;
 
-  e.preventDefault()
-  void applyPianoSemitone(semi)
-})
-
-;[freqEl, ampEl, phaseEl, masterEl].forEach((el) => {
-  el.addEventListener('input', () => {
-    updateReadouts()
-    sendWorkletParams()
+  e.preventDefault();
+  void applyPianoSemitone(semi);
+});
+[freqEl, ampEl, phaseEl, masterEl].forEach((el) => {
+  el.addEventListener("input", () => {
+    updateReadouts();
+    sendWorkletParams();
     if (playing && audioCtx && masterGain) {
-      masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.02)
+      masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.02);
     }
-  })
-})
+  });
+});
 
-updateReadouts()
+updateReadouts();
 
 async function ensureWorklet(): Promise<void> {
   if (!audioCtx) {
-    audioCtx = new AudioContext()
-    srDisplay.textContent = `SR: ${Math.round(audioCtx.sampleRate)} Hz`
+    audioCtx = new AudioContext();
+    srDisplay.textContent = `SR: ${Math.round(audioCtx.sampleRate)} Hz`;
   }
-  if (workletReady) return
+  if (workletReady) return;
 
-  const base = import.meta.env.BASE_URL.endsWith('/')
+  const base = import.meta.env.BASE_URL.endsWith("/")
     ? import.meta.env.BASE_URL
-    : `${import.meta.env.BASE_URL}/`
-  await audioCtx.audioWorklet.addModule(`${base}worklets/wave-processor.js`)
+    : `${import.meta.env.BASE_URL}/`;
+  await audioCtx.audioWorklet.addModule(`${base}worklets/wave-processor.js`);
 
-  workletNode = new AudioWorkletNode(audioCtx, 'wave-processor', {
+  workletNode = new AudioWorkletNode(audioCtx, "wave-processor", {
     numberOfInputs: 0,
     numberOfOutputs: 1,
     outputChannelCount: [1],
-  })
+  });
 
-  analyser = audioCtx.createAnalyser()
-  analyser.fftSize = 2048
-  analyser.smoothingTimeConstant = 0.35
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = 0.35;
 
-  masterGain = audioCtx.createGain()
-  masterGain.gain.value = 0
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0;
 
-  workletNode.connect(analyser)
-  analyser.connect(masterGain)
-  masterGain.connect(audioCtx.destination)
+  workletNode.connect(analyser);
+  analyser.connect(masterGain);
+  masterGain.connect(audioCtx.destination);
 
-  sendWorkletParams()
-  workletReady = true
+  sendWorkletParams();
+  workletReady = true;
 }
 
-playBtn.addEventListener('click', async () => {
+playBtn.addEventListener("click", async () => {
   try {
-    await ensureWorklet()
-    if (!audioCtx || !masterGain) return
-    await audioCtx.resume()
-    sendWorkletParams()
-    masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.03)
-    playing = true
-    stateLine.textContent = 'SIGNAL ACTIVE'
-    vizHint.textContent = 'LIVE'
+    await ensureWorklet();
+    if (!audioCtx || !masterGain) return;
+    await audioCtx.resume();
+    sendWorkletParams();
+    masterGain.gain.setTargetAtTime(getMaster(), audioCtx.currentTime, 0.03);
+    playing = true;
+    stateLine.textContent = "SIGNAL ACTIVE";
+    vizHint.textContent = "LIVE";
   } catch (err) {
-    console.error(err)
-    stateLine.textContent = 'FAULT'
+    console.error(err);
+    stateLine.textContent = "FAULT";
   }
-})
+});
 
-stopBtn.addEventListener('click', () => {
-  playing = false
+stopBtn.addEventListener("click", () => {
+  playing = false;
   if (audioCtx && masterGain) {
-    masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05)
+    masterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
   }
-  stateLine.textContent = 'STANDBY'
-  vizHint.textContent = 'PREVIEW'
-})
+  stateLine.textContent = "STANDBY";
+  vizHint.textContent = "PREVIEW";
+});
 
 function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
-  const rect = canvas.getBoundingClientRect()
-  const w = Math.max(1, Math.floor(rect.width * dpr))
-  const h = Math.max(1, Math.floor(rect.height * dpr))
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(1, Math.floor(rect.width * dpr));
+  const h = Math.max(1, Math.floor(rect.height * dpr));
   if (canvas.width !== w || canvas.height !== h) {
-    canvas.width = w
-    canvas.height = h
+    canvas.width = w;
+    canvas.height = h;
   }
-  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-window.addEventListener('resize', resizeCanvas)
-new ResizeObserver(resizeCanvas).observe(canvas.parentElement!)
+window.addEventListener("resize", resizeCanvas);
+new ResizeObserver(resizeCanvas).observe(canvas.parentElement!);
 
 function drawTheoreticalWave(w: number, mid: number) {
-  const f = getFrequency()
-  const amp = getAmplitude()
-  const ph = getPhaseRad()
-  const type = waveType
-  const t0 = (performance.now() / 1000) * PREVIEW_TIME_SCALE
-  const windowSec = 0.06
+  const f = getFrequency();
+  const amp = getAmplitude();
+  const ph = getPhaseRad();
+  const type = waveType;
+  const t0 = (performance.now() / 1000) * PREVIEW_TIME_SCALE;
+  const windowSec = 0.06;
 
-  ctx2d.strokeStyle = '#ffffff'
-  ctx2d.lineWidth = 2
-  ctx2d.beginPath()
-  const samples = 640
+  ctx2d.strokeStyle = "#ffffff";
+  ctx2d.lineWidth = 2;
+  ctx2d.beginPath();
+  const samples = 640;
   for (let i = 0; i <= samples; i++) {
-    const x = (i / samples) * w
-    const t = t0 + (i / samples) * windowSec
-    const ang = 2 * Math.PI * f * t + ph
-    const v = waveSample(ang, type) * amp
-    const y = mid - v * mid * 0.9
-    if (i === 0) ctx2d.moveTo(x, y)
-    else ctx2d.lineTo(x, y)
+    const x = (i / samples) * w;
+    const t = t0 + (i / samples) * windowSec;
+    const ang = 2 * Math.PI * f * t + ph;
+    const v = waveSample(ang, type) * amp;
+    const y = mid - v * mid * 0.9;
+    if (i === 0) ctx2d.moveTo(x, y);
+    else ctx2d.lineTo(x, y);
   }
-  ctx2d.stroke()
+  ctx2d.stroke();
 }
 
 function drawFrame() {
-  resizeCanvas()
-  const w = canvas.getBoundingClientRect().width
-  const h = canvas.getBoundingClientRect().height
-  const mid = h / 2
+  resizeCanvas();
+  const w = canvas.getBoundingClientRect().width;
+  const h = canvas.getBoundingClientRect().height;
+  const mid = h / 2;
 
-  ctx2d.fillStyle = '#000000'
-  ctx2d.fillRect(0, 0, w, h)
+  ctx2d.fillStyle = "#000000";
+  ctx2d.fillRect(0, 0, w, h);
 
-  ctx2d.strokeStyle = 'rgba(255,255,255,0.15)'
-  ctx2d.lineWidth = 1
-  ctx2d.beginPath()
-  ctx2d.moveTo(0, mid)
-  ctx2d.lineTo(w, mid)
-  ctx2d.stroke()
+  ctx2d.strokeStyle = "rgba(255,255,255,0.15)";
+  ctx2d.lineWidth = 1;
+  ctx2d.beginPath();
+  ctx2d.moveTo(0, mid);
+  ctx2d.lineTo(w, mid);
+  ctx2d.stroke();
 
   if (playing && analyser) {
-    analyser.getFloatTimeDomainData(timeData)
-    ctx2d.strokeStyle = '#ffffff'
-    ctx2d.lineWidth = 2
-    ctx2d.beginPath()
-    const step = w / timeData.length
+    analyser.getFloatTimeDomainData(timeData);
+    ctx2d.strokeStyle = "#ffffff";
+    ctx2d.lineWidth = 2;
+    ctx2d.beginPath();
+    const step = w / timeData.length;
     for (let i = 0; i < timeData.length; i++) {
-      const x = i * step
-      const y = mid - timeData[i]! * mid * 0.88
-      if (i === 0) ctx2d.moveTo(x, y)
-      else ctx2d.lineTo(x, y)
+      const x = i * step;
+      const y = mid - timeData[i]! * mid * 0.88;
+      if (i === 0) ctx2d.moveTo(x, y);
+      else ctx2d.lineTo(x, y);
     }
-    ctx2d.stroke()
+    ctx2d.stroke();
   } else {
-    drawTheoreticalWave(w, mid)
+    drawTheoreticalWave(w, mid);
   }
 
-  requestAnimationFrame(drawFrame)
+  requestAnimationFrame(drawFrame);
 }
 
 function tickClock() {
-  const d = new Date()
-  clockEl.textContent = d.toLocaleTimeString('en-GB', { hour12: false })
+  const d = new Date();
+  clockEl.textContent = d.toLocaleTimeString("en-GB", { hour12: false });
 }
 
-tickClock()
-setInterval(tickClock, 1000)
+tickClock();
+setInterval(tickClock, 1000);
 
-requestAnimationFrame(drawFrame)
+requestAnimationFrame(drawFrame);
