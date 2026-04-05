@@ -76,7 +76,7 @@ app.innerHTML = `
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="text-[10px] font-semibold tracking-[0.35em] text-white/70">AUDIO // SYNTHESIS_SOFTWARE</p>
-          <h1 class="mt-1 text-xl font-bold tracking-[0.2em] md:text-2xl">WAVE_SYNTH</h1>
+          <h1 class="mt-1 text-xl font-bold tracking-[0.2em] md:text-2xl">> WAVE_SYNTH</h1>
           <p class="mt-1 text-[11px] tracking-widest text-white/60">PATTERN: SOUNDWAVE · SYNC REQUIRED</p>
         </div>
         <div class="text-right font-mono text-[10px] leading-tight tracking-wider text-white/80">
