@@ -1,17 +1,40 @@
-<img width="3616" height="362" alt="logo" src="https://github.com/user-attachments/assets/414f0696-4642-4039-9d52-51e0b210cdd7" />
+[<img width="auto" height="150" alt="logo" src="https://github.com/user-attachments/assets/414f0696-4642-4039-9d52-51e0b210cdd7" />](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/)
 
-### //  WELCOME
-
-$	 THIS IS AN AUDIO ENGINE AND AN OSCILLOSCOPE
+is a real-time audio synthesis engine and oscilloscope, designed for precision sound generation and visualization.
 
 
-### //  HOW TO RUN
+### how to run
 
-$	 YOU CAN CHECK OUT THE LIVE DEMO BY PRESSING [HERE](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/)\
-$	 OR BUILD IT YOURSELF WITH
+you can use the pre-built demo deployment [here](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/) to skip all the hassle
+
+but, if you'd rather not do that, then:
+
 ```bash
 npm install && npm run dev
 ```
+will do the trick just as well.
 
-### //  ACKNOWLEDGEMENTS
-$	 THIS PROJECT USES THE FONT **JETBRAINS MONO** BY JETBRAINS
+
+### key features
+
+- **real-time synthesis**: high-performance audio generation powered by the web audio api and `audioworklet`.
+- **diverse waveforms**: 10 distinct wave types including sine, square, sawtooth, triangle, pulse, organ, and more.
+- **live oscilloscope**: instant visualization of the generated sound waves with a high-refresh-rate scope.
+- **precision controls**: dynamic adjustment of frequency (20Hz - 4200Hz), amplitude, and phase.
+- **keyboard piano**: play the synth like a piano using your qwerty keyboard (q→p row).
+- **industrial design**: high-contrast, minimalist aesthetic with grid-based layouts and scanline effects.
+
+### gallery
+<!-- user to add screenshots here -->
+
+### tech stack
+
+- **core:** typescript
+- **bundler:** vite
+- **styling:** tailwind css 4
+- **audio engine:** web audio api (audioworklets + analysernode)
+
+### credits + acknowledgements
+- created by [**bartlomiej cwiklak**](https://bartlomiejcwiklak.com)
+- the project uses the **jetbrains mono** font by jetbrains.
+
