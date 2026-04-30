@@ -25,7 +25,7 @@ will do the trick just as well.
 - **industrial design**: high-contrast, minimalist aesthetic with grid-based layouts and scanline effects.
 
 ### gallery
-<!-- user to add screenshots here -->
+<img width="1710" height="878" alt="Screenshot 2026-04-30 at 22 48 21" src="https://github.com/user-attachments/assets/39efe0d5-d2c5-467d-96a5-10fd3454125d" />
 
 ### tech stack
 
