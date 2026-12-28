@@ -1,11 +1,11 @@
-[<img width="auto" height="150" alt="logo" src="https://github.com/user-attachments/assets/414f0696-4642-4039-9d52-51e0b210cdd7" />](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/)
+[<img width="auto" height="150" alt="logo" src="https://github.com/user-attachments/assets/414f0696-4642-4039-9d52-51e0b210cdd7" />](https://ohhbaro.github.io/WAVE_SYNTH/)
 
 is a real-time audio synthesis engine and oscilloscope, designed for precision sound generation and visualization.
 
 
 ### how to run
 
-you can use the pre-built demo deployment [here](https://bartlomiejcwiklak.github.io/WAVE_SYNTH/) to skip all the hassle
+you can use the pre-built demo deployment [here](https://ohhbaro.github.io/WAVE_SYNTH/) to skip all the hassle
 
 but, if you'd rather not do that, then:
 

@@ -200,7 +200,7 @@ app.innerHTML = `
     </main>
 
     <footer class="border-t-2 border-white px-4 py-2 text-[9px] tracking-[0.2em] text-white/50">
-      WARNING: PROLONGED EXPOSURE TO HIGH GAIN MAY DAMAGE YOUR HEARING SYSTEM · MADE BY @OHHBARO · VIEW THE SOURCE ON <a href="https://github.com/bartlomiejcwiklak/WAVE_SYNTH" target="_blank" class="text-white hover:underline">GITHUB</a>
+      WARNING: PROLONGED EXPOSURE TO HIGH GAIN MAY DAMAGE YOUR HEARING SYSTEM · MADE BY @OHHBARO · VIEW THE SOURCE ON <a href="https://github.com/ohhbaro/WAVE_SYNTH" target="_blank" class="text-white hover:underline">GITHUB</a>
     </footer>
   </div>
 </div>
